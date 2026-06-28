@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy · Cortex</title>
+<meta name="description" content="Privacy Policy for Cortex, your personal second brain. Your memories stay on your device." />
+<style>
+  :root {
+    --bg: #f8f4ec;
+    --bg-2: #f4eee2;
+    --ink: #2c2722;
+    --ink-soft: #5b5347;
+    --line: #e4dbc9;
+    --accent: #b98a4e;
+    --card: rgba(255, 253, 249, 0.78);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* cursor trail canvas sits behind everything */
+  #trail {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 88px 28px 120px;
+  }
+  header.hero {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .mark .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(185,138,78,0.18);
+  }
+  h1 {
+    font-size: clamp(34px, 6vw, 50px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  .updated {
+    color: var(--ink-soft);
+    font-size: 14px;
+    letter-spacing: 0.3px;
+  }
+  .lede {
+    max-width: 620px;
+    margin: 22px auto 0;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+  section {
+    background: var(--card);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 32px 34px;
+    margin-bottom: 22px;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  h2 .n {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  p { margin: 0 0 14px; color: var(--ink); }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(185,138,78,0.4); }
+  a:hover { border-bottom-color: var(--accent); }
+  strong { font-weight: 650; }
+  .pill {
+    display: inline-block;
+    background: rgba(185,138,78,0.12);
+    border: 1px solid rgba(185,138,78,0.25);
+    color: #8a6230;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  footer {
+    text-align: center;
+    margin-top: 56px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  footer a { border: none; }
+  @media (max-width: 560px) {
+    .wrap { padding: 56px 18px 90px; }
+    section { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="trail"></canvas>
+<div class="wrap">
+  <header class="hero">
+    <div class="mark"><span class="dot"></span> CORTEX</div>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: June 27, 2026</p>
+    <p class="lede">Cortex is your personal second brain. It's built so the things you save stay with you, on your device, in your control.</p>
+  </header>
+
+  <section>
+    <span class="pill">The short version</span>
+    <p><strong>Your memories live on your device, not on our servers.</strong> The notes, ideas, people, and context you save in Cortex are stored locally on your phone. We don't upload, read, or sell that content. To run your account and improve the app, we collect a small amount of information (your account email and anonymous usage analytics), described in full below.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">01</span> Who we are</h2>
+    <p>Cortex (&ldquo;Cortex,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is an application developed and published by Sarp Devon and Vamika Singhal. This Privacy Policy explains what information the Cortex app collects, how we use it, and the choices you have.</p>
+    <p>If you have any questions, you can reach us any time at <a href="mailto:vamika_singhal@berkeley.edu">vamika_singhal@berkeley.edu</a>.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span> Information we collect</h2>
+    <h3>Content you save (stored on your device)</h3>
+    <p>Everything you put into Cortex, including your notes, memories, saved context, details about people, open questions, and related content, is stored <strong>locally on your device</strong>. We do not transmit this content to our servers, and we cannot read it.</p>
+
+    <h3>Account information</h3>
+    <p>Creating a Cortex account requires an email address, which we use to set up and secure your account, authenticate you, and contact you about important service matters (such as security or account notices). Depending on how you sign in, we may also process a basic account identifier from your sign-in provider.</p>
+
+    <h3>Usage and diagnostic data</h3>
+    <p>We use third-party analytics and crash-reporting tools to understand how the app is used and to fix problems. This may include anonymous or aggregated information such as app interactions and feature usage, device type and operating system version, app version, and crash logs. This diagnostic data <strong>does not include the content you save in Cortex</strong>.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span> What we do <em>not</em> do</h2>
+    <ul>
+      <li>We do not read, access, or store the personal content you save in Cortex on our servers.</li>
+      <li>We do not sell your personal information.</li>
+      <li>We do not use your saved content to build advertising profiles or serve ads.</li>
+      <li>We do not share your information with third parties except as described in this policy.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span> How we use information</h2>
+    <p>We use the limited information we collect to:</p>
+    <ul>
+      <li>Create, secure, and maintain your account.</li>
+      <li>Provide, operate, and support the app.</li>
+      <li>Diagnose problems, fix bugs, and improve performance and features.</li>
+      <li>Communicate with you about your account or important changes to the service.</li>
+      <li>Comply with legal obligations and protect against misuse.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span> Third-party services</h2>
+    <p>We rely on a small number of trusted service providers to operate Cortex, including third-party analytics and crash-reporting tools and Apple (for app distribution and, where applicable, sign-in and in-app purchases). These providers process data on our behalf and are subject to their own privacy policies. We share only what is necessary for them to perform their function, and never the content you save in Cortex.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span> Data retention</h2>
+    <p>Because your saved content lives on your device, it remains on your device until you delete it or remove the app. Deleting the app removes the locally stored content from that device.</p>
+    <p>We retain account information for as long as your account is active. If you close your account, we delete or anonymize your account information within a reasonable period, except where we are required to retain it for legal reasons.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span> Your choices and rights</h2>
+    <p>You can:</p>
+    <ul>
+      <li><strong>Delete your content</strong> at any time from within the app, or by removing the app from your device.</li>
+      <li><strong>Delete your account</strong> by contacting us at <a href="mailto:vamika_singhal@berkeley.edu">vamika_singhal@berkeley.edu</a>.</li>
+      <li><strong>Limit analytics</strong> through your device's privacy settings (for example, by limiting ad tracking or diagnostic sharing on iOS).</li>
+    </ul>
+    <p>Depending on where you live, you may have additional rights over your personal information, such as the right to access, correct, or delete it, under laws like the GDPR or CCPA. To make a request, email us and we will respond as required by applicable law. We may need to verify your identity before acting on a request.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">08</span> Security</h2>
+    <p>We take reasonable measures to protect the information we handle. Your saved content stays on your device, which reduces exposure, and we limit the account data we collect. However, no method of storage or transmission is completely secure, and we cannot guarantee absolute security.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">09</span> Children's privacy</h2>
+    <p>Cortex is not directed to children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us and we will take appropriate steps to delete it.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">10</span> Changes to this policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we do, we'll revise the &ldquo;Last updated&rdquo; date above and, for significant changes, provide additional notice where appropriate. Your continued use of Cortex after an update means you accept the revised policy.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">11</span> Contact us</h2>
+    <p>Questions, requests, or concerns about your privacy? Email us at <a href="mailto:vamika_singhal@berkeley.edu">vamika_singhal@berkeley.edu</a> and we'll be glad to help.</p>
+  </section>
+
+  <footer>
+    <p>Cortex · Sarp Devon &amp; Vamika Singhal · <a href="support.html">Support</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var canvas = document.getElementById('trail');
+  var ctx = canvas.getContext('2d');
+  var w, h, dpr, nodes = [];
+  var mx = -9999, my = -9999;
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function build() {
+    var count = Math.min(120, Math.round((w * h) / 12000));
+    nodes = [];
+    for (var i = 0; i < count; i++) {
+      nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22 });
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+  }
+
+  var D = 120, R = 215;
+
+  window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; });
+  window.addEventListener('mouseleave', function () { mx = -9999; my = -9999; });
+
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    var N = nodes, i, j;
+    for (i = 0; i < N.length; i++) {
+      var a = N[i]; a.x += a.vx; a.y += a.vy;
+      if (a.x < -20) a.x = w + 20; if (a.x > w + 20) a.x = -20;
+      if (a.y < -20) a.y = h + 20; if (a.y > h + 20) a.y = -20;
+    }
+    if (mx > -9000) {
+      // very soft pool of light around the cursor
+      var sg = ctx.createRadialGradient(mx, my, 0, mx, my, R);
+      sg.addColorStop(0, 'rgba(196, 160, 108, 0.04)');
+      sg.addColorStop(1, 'rgba(196, 160, 108, 0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(mx, my, R, 0, Math.PI * 2); ctx.fill();
+
+      // connections, only where the light falls
+      for (i = 0; i < N.length; i++) {
+        for (j = i + 1; j < N.length; j++) {
+          var dx = N[i].x - N[j].x, dy = N[i].y - N[j].y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < D) {
+            var cx = (N[i].x + N[j].x) / 2 - mx, cy = (N[i].y + N[j].y) / 2 - my, dm = Math.sqrt(cx * cx + cy * cy);
+            if (dm < R) {
+              var spot = 1 - dm / R;
+              ctx.strokeStyle = 'rgba(150, 112, 62,' + ((1 - d / D) * spot * 0.18) + ')';
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(N[i].x, N[i].y); ctx.lineTo(N[j].x, N[j].y); ctx.stroke();
+            }
+          }
+        }
+      }
+
+      // lit nodes with a faint reach toward the cursor
+      for (i = 0; i < N.length; i++) {
+        var ex = N[i].x - mx, ey = N[i].y - my, em = Math.sqrt(ex * ex + ey * ey);
+        if (em < R) {
+          var s = 1 - em / R;
+          ctx.strokeStyle = 'rgba(185, 138, 78,' + (s * 0.08) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(N[i].x, N[i].y); ctx.lineTo(mx, my); ctx.stroke();
+          ctx.fillStyle = 'rgba(122, 90, 50,' + (s * s * 0.35) + ')';
+          ctx.beginPath(); ctx.arc(N[i].x, N[i].y, 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  if (!prefersReduced) requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Support · Cortex</title>
+<meta name="description" content="Support and FAQ for Cortex, your personal second brain. Get help, find answers, contact us." />
+<style>
+  :root {
+    --bg: #f8f4ec;
+    --bg-2: #f4eee2;
+    --ink: #2c2722;
+    --ink-soft: #5b5347;
+    --line: #e4dbc9;
+    --accent: #b98a4e;
+    --card: rgba(255, 253, 249, 0.78);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  #trail {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 88px 28px 120px;
+  }
+  header.hero { text-align: center; margin-bottom: 56px; }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .mark .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(185,138,78,0.18);
+  }
+  h1 {
+    font-size: clamp(34px, 6vw, 50px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  .lede {
+    max-width: 580px;
+    margin: 18px auto 0;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+  .cta {
+    display: inline-block;
+    margin-top: 28px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(185,138,78,0.28);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(185,138,78,0.34); }
+
+  section {
+    background: var(--card);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 30px 34px;
+    margin-bottom: 22px;
+  }
+  .section-title {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 48px 0 16px;
+    text-align: center;
+  }
+  h2 { font-size: 19px; font-weight: 650; margin: 0 0 10px; }
+  p { margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(185,138,78,0.4); }
+  a:hover { border-bottom-color: var(--accent); }
+  .cta, .mark, .section-title a { border-bottom: none; }
+  ol, ul { margin: 0 0 4px; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+
+  details {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 4px 22px;
+    margin-bottom: 12px;
+  }
+  details + details { margin-top: 0; }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 16px 0;
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-size: 22px;
+    color: var(--accent);
+    font-weight: 400;
+    transition: transform .2s ease;
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details .body { padding: 0 0 18px; color: var(--ink-soft); }
+  details .body p { color: var(--ink-soft); }
+
+  .contact {
+    text-align: center;
+    background: var(--bg-2);
+  }
+  .contact .email {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 6px 0 4px;
+  }
+  .muted { color: var(--ink-soft); font-size: 14px; }
+
+  footer {
+    text-align: center;
+    margin-top: 56px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  footer a { border: none; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 56px 18px 90px; }
+    section, details { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="trail"></canvas>
+<div class="wrap">
+  <header class="hero">
+    <div class="mark"><span class="dot"></span> CORTEX</div>
+    <h1>How can we help?</h1>
+    <p class="lede">Cortex is your personal second brain, a quiet place to capture ideas, people, and context, all kept on your device. Find answers below, or reach out any time.</p>
+    <a class="cta" href="mailto:vamika_singhal@berkeley.edu">Contact support</a>
+  </header>
+
+  <div class="section-title">Getting started</div>
+
+  <section>
+    <h2>1 · Create your account</h2>
+    <p>Download Cortex from the App Store and sign up with your email. Your account keeps Cortex secure and tied to you, while the things you save stay on your device.</p>
+  </section>
+  <section>
+    <h2>2 · Capture anything</h2>
+    <p>Save a thought, a decision, a detail about someone you met, or an open question. Cortex holds onto it so your future self doesn't have to.</p>
+  </section>
+  <section>
+    <h2>3 · Recall on demand</h2>
+    <p>Ask Cortex what you've saved, by topic, by person, or by what's recent, and pick up exactly where you left off.</p>
+  </section>
+
+  <div class="section-title">Frequently asked questions</div>
+
+  <details>
+    <summary>What is Cortex?</summary>
+    <div class="body"><p>Cortex is a personal &ldquo;second brain,&rdquo; an app for capturing ideas, notes, people, decisions, and open questions, then recalling them whenever you need. It's designed to remember the context of your life and work so you don't have to hold it all in your head.</p></div>
+  </details>
+
+  <details>
+    <summary>Where is my data stored? Is it private?</summary>
+    <div class="body"><p>The content you save in Cortex is stored <strong>locally on your device</strong>. We don't upload it to our servers, we can't read it, and we never sell it. We collect only your account email and anonymous usage data to run and improve the app. Full details are in our <a href="privacy-policy.html">Privacy Policy</a>.</p></div>
+  </details>
+
+  <details>
+    <summary>Does Cortex back up or sync my data?</summary>
+    <div class="body"><p>Because your content lives on your device, your device's own backup (such as an encrypted device backup) is the primary way it's preserved. If you remove the app or reset your device without a backup, locally stored content cannot be recovered by us, since we don't keep a copy. We recommend keeping device backups enabled.</p></div>
+  </details>
+
+  <details>
+    <summary>How do I delete my data or my account?</summary>
+    <div class="body"><p>You can delete saved content from within the app at any time, and removing the app deletes the locally stored content from that device. To delete your account entirely, email us at <a href="mailto:vamika_singhal@berkeley.edu">vamika_singhal@berkeley.edu</a> and we'll take care of it.</p></div>
+  </details>
+
+  <details>
+    <summary>I'm having trouble signing in.</summary>
+    <div class="body"><p>First, make sure you're using the same email you signed up with and that you have a working connection. If you're still stuck, try closing and reopening the app, or updating to the latest version from the App Store. Still no luck? Email us with a short description of what's happening and we'll help.</p></div>
+  </details>
+
+  <details>
+    <summary>I found a bug or the app crashed.</summary>
+    <div class="body"><p>Sorry about that. Please email us at <a href="mailto:vamika_singhal@berkeley.edu">vamika_singhal@berkeley.edu</a> with your device model, your iOS version, and the steps that led to the issue. The more detail you can share, the faster we can fix it.</p></div>
+  </details>
+
+  <details>
+    <summary>How do I request a feature?</summary>
+    <div class="body"><p>We'd love to hear it. Send your idea to <a href="mailto:vamika_singhal@berkeley.edu">vamika_singhal@berkeley.edu</a>. Feedback from people who use Cortex shapes what we build next.</p></div>
+  </details>
+
+  <div class="section-title">Still need help?</div>
+
+  <section class="contact">
+    <p>Reach a real person at:</p>
+    <p class="email"><a href="mailto:vamika_singhal@berkeley.edu">vamika_singhal@berkeley.edu</a></p>
+    <p class="muted">We read every message and aim to reply within a few business days.</p>
+  </section>
+
+  <footer>
+    <p>Cortex · Sarp Devon &amp; Vamika Singhal · <a href="privacy-policy.html">Privacy Policy</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var canvas = document.getElementById('trail');
+  var ctx = canvas.getContext('2d');
+  var w, h, dpr, nodes = [];
+  var mx = -9999, my = -9999;
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function build() {
+    var count = Math.min(120, Math.round((w * h) / 12000));
+    nodes = [];
+    for (var i = 0; i < count; i++) {
+      nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22 });
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+  }
+
+  var D = 120, R = 215;
+
+  window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; });
+  window.addEventListener('mouseleave', function () { mx = -9999; my = -9999; });
+
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    var N = nodes, i, j;
+    for (i = 0; i < N.length; i++) {
+      var a = N[i]; a.x += a.vx; a.y += a.vy;
+      if (a.x < -20) a.x = w + 20; if (a.x > w + 20) a.x = -20;
+      if (a.y < -20) a.y = h + 20; if (a.y > h + 20) a.y = -20;
+    }
+    if (mx > -9000) {
+      // very soft pool of light around the cursor
+      var sg = ctx.createRadialGradient(mx, my, 0, mx, my, R);
+      sg.addColorStop(0, 'rgba(196, 160, 108, 0.04)');
+      sg.addColorStop(1, 'rgba(196, 160, 108, 0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(mx, my, R, 0, Math.PI * 2); ctx.fill();
+
+      // connections, only where the light falls
+      for (i = 0; i < N.length; i++) {
+        for (j = i + 1; j < N.length; j++) {
+          var dx = N[i].x - N[j].x, dy = N[i].y - N[j].y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < D) {
+            var cx = (N[i].x + N[j].x) / 2 - mx, cy = (N[i].y + N[j].y) / 2 - my, dm = Math.sqrt(cx * cx + cy * cy);
+            if (dm < R) {
+              var spot = 1 - dm / R;
+              ctx.strokeStyle = 'rgba(150, 112, 62,' + ((1 - d / D) * spot * 0.18) + ')';
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(N[i].x, N[i].y); ctx.lineTo(N[j].x, N[j].y); ctx.stroke();
+            }
+          }
+        }
+      }
+
+      // lit nodes with a faint reach toward the cursor
+      for (i = 0; i < N.length; i++) {
+        var ex = N[i].x - mx, ey = N[i].y - my, em = Math.sqrt(ex * ex + ey * ey);
+        if (em < R) {
+          var s = 1 - em / R;
+          ctx.strokeStyle = 'rgba(185, 138, 78,' + (s * 0.08) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(N[i].x, N[i].y); ctx.lineTo(mx, my); ctx.stroke();
+          ctx.fillStyle = 'rgba(122, 90, 50,' + (s * s * 0.35) + ')';
+          ctx.beginPath(); ctx.arc(N[i].x, N[i].y, 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  if (!prefersReduced) requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
